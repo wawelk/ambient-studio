@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0d13" />
+  <meta name="description" content="Offline-first daily Bitwig Studio ambient music practice app, 28-day curriculum, plugin rack, and track pipeline." />
+  <title>Ambient Studio — Daily Bitwig Practice</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-orb" aria-hidden="true"></div>
+        <div>
+          <h1>Ambient Studio</h1>
+          <p class="brand-sub">Daily Bitwig Practice &amp; Track Pipeline</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="today">Today's Session</button>
+        <button class="nav-tab" data-view="curriculum">28-Day Path</button>
+        <button class="nav-tab" data-view="tracks">Track Pipeline</button>
+        <button class="nav-tab" data-view="plugins">Plugin Rack</button>
+      </nav>
+
+      <div class="row" style="gap: 8px;">
+        <button id="btn-install-pwa" class="btn btn-primary btn-sm" style="display: none;">⬇ Install App</button>
+        <button id="btn-backup" class="btn btn-sm" title="Export or restore your local studio data">⇅ Backup</button>
+        <div class="topbar-stats" id="topbar-stats"></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="view-today" class="view active"></section>
+      <section id="view-curriculum" class="view"></section>
+      <section id="view-tracks" class="view"></section>
+      <section id="view-plugins" class="view"></section>
+    </main>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./store.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
